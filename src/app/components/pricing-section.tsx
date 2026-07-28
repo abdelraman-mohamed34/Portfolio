@@ -27,18 +27,20 @@ function PricingSection() {
 
     return (
         <Container id="pricing" className="py-12">
-            <H1 subtitle={pricing.subtitle}>
+            <H1 className='tracking-tight text-2xl sm:text-3xl md:text-4xl font-extrabold text-white' subtitle={pricing.subtitle}>
                 {pricing.title}
             </H1>
 
-            {/* الـ Content هنا شلنا منه أي خلفية أو بوردات غريبة */}
             <Content className="mt-8 max-w-4xl mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch w-full">
 
                     {/* Starter Kit */}
                     <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                         whileHover={{ y: -3 }}
-                        transition={{ duration: 0.2 }}
                         className="w-full p-6 flex flex-col justify-between rounded-2xl bg-[#0c0c0c] border border-white/10 hover:border-white/20 transition-all duration-300"
                     >
                         <div>
@@ -86,8 +88,11 @@ function PricingSection() {
 
                     {/* Premium (Featured) */}
                     <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                         whileHover={{ y: -3 }}
-                        transition={{ duration: 0.2 }}
                         className="relative w-full p-6 flex flex-col justify-between rounded-2xl bg-[#111111] border border-white/20 hover:border-white/30 transition-all duration-300 shadow-xl"
                     >
                         {/* Badge بسيط وملموم */}

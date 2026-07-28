@@ -61,27 +61,29 @@ function Footer() {
     return (
         <footer
             id="contact"
-            className="w-full bg-black text-white pt-16 pb-12 px-8 md:px-16 flex flex-col justify-between border-t border-white/10 relative overflow-hidden select-none"
+            className="w-full bg-black text-white pt-12 sm:pt-16 pb-8 sm:pb-12 px-4 sm:px-8 md:px-16 flex flex-col justify-between border-t border-white/10 relative overflow-hidden select-none"
         >
             {/* Top Links Section */}
-            <div className="w-full flex flex-col md:flex-row justify-between items-start gap-10 z-10">
+            <div className="w-full flex flex-col md:flex-row justify-between items-start gap-8 sm:gap-10 z-10">
                 {/* Inquiries */}
                 <div>
-                    <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider block mb-2">
+                    <span className="text-neutral-500 text-[10px] sm:text-xs font-mono uppercase tracking-wider block mb-1.5 sm:mb-2">
                         [Inquiries]
                     </span>
                     <a
-                        href={`mailto:${footer.email}`}
-                        className="text-white text-base sm:text-lg font-medium hover:text-neutral-400 transition-colors duration-200 inline-block"
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${footer.email}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white text-sm sm:text-lg font-medium hover:text-orange-400 transition-colors duration-200 inline-block break-all cursor-pointer"
                     >
                         {footer.email}
                     </a>
                 </div>
 
                 {/* Navigation & Socials */}
-                <div className="flex gap-16 sm:gap-24 text-xs font-medium">
-                    <div className="flex flex-col gap-2.5">
-                        <span className="text-neutral-500 mb-1 font-mono text-[11px] uppercase tracking-wider">
+                <div className="flex gap-12 sm:gap-24 text-xs font-medium md:ml-auto w-full md:w-auto justify-between md:justify-start">
+                    <div className="flex flex-col gap-2">
+                        <span className="text-neutral-500 mb-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
                             [Socials]
                         </span>
                         {footer.socials.map((item) => (
@@ -97,8 +99,8 @@ function Footer() {
                         ))}
                     </div>
 
-                    <div className="flex flex-col gap-2.5">
-                        <span className="text-neutral-500 mb-1 font-mono text-[11px] uppercase tracking-wider">
+                    <div className="flex flex-col gap-2">
+                        <span className="text-neutral-500 mb-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
                             [Navigation]
                         </span>
                         {footer.navigation.map((item) => (
@@ -116,12 +118,16 @@ function Footer() {
             </div>
 
             {/* Ultra-Smooth Feathered Liquid Branding */}
-            <div
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 ref={brandRef}
                 onMouseMove={handleMouseMove}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="relative w-full text-center mt-16 sm:mt-24 cursor-default py-4 group overflow-hidden"
+                className="relative w-full text-center mt-12 sm:mt-20 cursor-default py-2 sm:py-4 group overflow-hidden"
             >
                 {/* Dual-Layered SVG Water Wave Mask */}
                 <svg className="w-full h-full absolute inset-0 pointer-events-none z-20">
@@ -169,7 +175,7 @@ function Footer() {
 
                 {/* Base Dark Outline Layer */}
                 <h1
-                    className="text-[11vw] font-black leading-none uppercase text-transparent tracking-tighter"
+                    className="text-[9.5vw] sm:text-[11vw] font-black leading-none uppercase text-transparent tracking-tighter whitespace-nowrap block w-full"
                     style={{
                         WebkitTextStroke: '1px rgba(255, 255, 255, 0.15)',
                     }}
@@ -179,7 +185,7 @@ function Footer() {
 
                 {/* Pure Solid White Liquid Mask Layer */}
                 <motion.h1
-                    className="absolute inset-0 text-[11vw] font-black leading-none uppercase text-white tracking-tighter pointer-events-none py-4 transition-opacity duration-300"
+                    className="absolute inset-0 text-[9.5vw] sm:text-[11vw] font-black leading-none uppercase text-white tracking-tighter pointer-events-none py-2 sm:py-4 transition-opacity duration-300 whitespace-nowrap block w-full"
                     style={{
                         opacity: isHovered ? 1 : 0,
                         mask: 'url(#clean-liquid-mask)',
@@ -188,7 +194,7 @@ function Footer() {
                 >
                     {BRAND_TEXT}
                 </motion.h1>
-            </div>
+            </motion.div>
         </footer>
     );
 }

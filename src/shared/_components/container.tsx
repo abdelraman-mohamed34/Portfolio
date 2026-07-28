@@ -8,13 +8,13 @@ interface ContainerProps extends HTMLAttributes<HTMLElement> {
 
 function Container({ children, className = '', id, ...props }: ContainerProps) {
     return (
-        <main
+        <section
             id={id}
-            className={`w-full flex flex-col justify-center items-center py-20 md:py-28 ${className}`}
+            className={`w-full flex flex-col justify-center items-center py-20 md:py-28 lg:px-0 px-5 ${className}`}
             {...props}
         >
             {children}
-        </main>
+        </section>
     );
 }
 

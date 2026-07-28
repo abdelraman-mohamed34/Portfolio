@@ -7,7 +7,7 @@ interface ContentProps extends HTMLAttributes<HTMLHeadingElement> {
 
 function Content({ children, className = '', ...props }: ContentProps) {
     return (
-        <section className={`h-[500px] w-full rounded-lg ${className}`}>
+        <section className={`min-h-[500px] h-auto w-full rounded-lg ${className}`}>
             {children}
         </section>
     );
