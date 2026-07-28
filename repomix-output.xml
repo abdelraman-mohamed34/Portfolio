@@ -1,0 +1,1036 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  data.json
+  file.svg
+  globe.svg
+  next.svg
+  vercel.svg
+  window.svg
+src/
+  app/
+    components/
+      about/
+        about-header.tsx
+        about-section.tsx
+      footer.tsx
+      hero-section.tsx
+      infinite-marquee.tsx
+      nav-bar.tsx
+      pricing-section.tsx
+      recent-projects.tsx
+      testimonials.tsx
+    favicon.ico
+    globals.css
+    layout.tsx
+    page.tsx
+  shared/
+    _components/
+      container.tsx
+      content.tsx
+      h1.tsx
+.gitignore
+AGENTS.md
+CLAUDE.md
+eslint.config.mjs
+next.config.ts
+package.json
+postcss.config.mjs
+README.md
+tsconfig.json
+WhatsApp Video 2026-07-27 at 8.16.58 AM.mp4
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/data.json">
+{
+    "nav": {
+        "logo": "Portfolio",
+        "links": [
+            {
+                "label": "About",
+                "href": "#about"
+            },
+            {
+                "label": "Services",
+                "href": "#services"
+            },
+            {
+                "label": "Projects",
+                "href": "#projects"
+            },
+            {
+                "label": "Testimonials",
+                "href": "#testimonials"
+            }
+        ],
+        "cta": {
+            "label": "Get in Touch",
+            "href": "#contact"
+        }
+    },
+    "testimonials": [
+        {
+            "id": "1",
+            "quote": "Working together was a seamless experience. The website design and dynamic animations exceeded our expectations.",
+            "author": "Sarah Jenkins",
+            "role": "CEO at TechStart",
+            "avatar": "/avatars/sarah.jpg"
+        },
+        {
+            "id": "2",
+            "quote": "Delivered high-performance code and solved complex logical workflows easily. Highly recommended for modern web apps.",
+            "author": "Michael Chen",
+            "role": "Product Manager",
+            "avatar": "/avatars/michael.jpg"
+        }
+    ],
+    "marquee": {
+        "row1": [
+            "n8n Workflows",
+            "Wireframing",
+            "Copywriting",
+            "CMS Setup",
+            "Automation"
+        ],
+        "row2": [
+            "SEO Optimization",
+            "Framer Expert",
+            "WhatsApp Bots",
+            "Landing Pages",
+            "Custom Code"
+        ]
+    },
+    "pricing": {
+        "title": "Flexible Pricing for Every Stage",
+        "subtitle": "Whether you're launching an MVP or scaling a brand, I have a plan for you.",
+        "plans": [
+            {
+                "id": "starter",
+                "name": "Starter Kit",
+                "price": "$599",
+                "description": "Premium templates & essential features for businesses ready to launch fast.",
+                "isPopular": false,
+                "features": [
+                    "Premium Template Design",
+                    "3 Pages",
+                    "2 Rounds of Revisions",
+                    "Basic SEO Setup",
+                    "Fully Responsive",
+                    "Email Support"
+                ]
+            },
+            {
+                "id": "premium",
+                "name": "Premium",
+                "price": "$1,299",
+                "description": "Full custom development tailored for high-performance and scalable platforms.",
+                "isPopular": true,
+                "features": [
+                    "Custom Design & Animations",
+                    "Unlimited Pages",
+                    "Advanced Dynamic Logic",
+                    "Full SEO & Performance Tuning",
+                    "Priority 24/7 Support"
+                ]
+            }
+        ]
+    },
+    "footer": {
+        "email": "reemmasri1@gmail.com",
+        "socials": [
+            {
+                "label": "Instagram",
+                "href": "#"
+            },
+            {
+                "label": "LinkedIn",
+                "href": "#"
+            },
+            {
+                "label": "X / Twitter",
+                "href": "#"
+            }
+        ],
+        "navigation": [
+            {
+                "label": "Projects",
+                "href": "#projects"
+            },
+            {
+                "label": "Pricing",
+                "href": "#pricing"
+            },
+            {
+                "label": "Book a Call",
+                "href": "#contact"
+            }
+        ]
+    }
+}
+</file>
+
+<file path="src/app/components/about/about-header.tsx">
+'use client';
+import React from 'react';
+import { motion, Variants } from 'framer-motion';
+
+const containerVariants: Variants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: 'easeOut',
+        },
+    },
+};
+
+function AboutHeader() {
+    return (
+        <header className="w-full flex justify-between items-center pb-7">
+            <motion.h1
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="text-2xl md:text-4xl font-bold text-white tracking-tight"
+            >
+                How I Can Help Your Business
+            </motion.h1>
+            <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-5 py-2.5 bg-white text-black font-semibold text-sm rounded-full hover:bg-neutral-200 transition-colors duration-200"
+            >
+                click me !
+            </motion.button>
+        </header>
+    );
+}
+
+export default React.memo(AboutHeader);
+</file>
+
+<file path="src/app/components/about/about-section.tsx">
+import React from 'react';
+import AboutHeader from './about-header';
+import Container from '@/shared/_components/container';
+
+function AboutSection() {
+    return (
+        <Container>
+            <AboutHeader />
+            <div className="w-full grid grid-flow-col grid-rows-3 gap-4 h-[500px]">
+                <div className="row-span-2 bg-red-400 rounded-lg"></div>
+                <div className="row-span-1 bg-red-400 rounded-lg"></div>
+
+                <div className="row-span-1 bg-red-400 rounded-lg"></div>
+                <div className="row-span-2 bg-red-400 rounded-lg"></div>
+            </div>
+        </Container>
+    );
+}
+
+export default React.memo(AboutSection);
+</file>
+
+<file path="src/app/components/footer.tsx">
+'use client'
+import React from 'react';
+import data from '../../../public/data.json';
+const { footer } = data;
+
+function Footer() {
+    return (
+        <footer className="w-full bg-black text-white pt-20 pb-8 px-8 md:px-16 flex flex-col justify-between min-h-[400px]">
+            <div className="w-full flex flex-col md:flex-row justify-between items-start gap-8">
+                <div>
+                    <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider block mb-2">
+                        [Inquiries]
+                    </span>
+                    <a
+                        href={`mailto:${footer.email}`}
+                        className="text-white text-sm hover:underline transition-all"
+                    >
+                        {footer.email}
+                    </a>
+                </div>
+
+                <div className="flex gap-16 text-xs font-medium">
+                    <div className="flex flex-col gap-2">
+                        <span className="text-neutral-500 mb-1 font-mono">[Socials]</span>
+                        {footer.socials.map((item) => (
+                            <a
+                                key={item.label}
+                                href={item.href}
+                                className="hover:text-neutral-400 transition-colors"
+                            >
+                                {item.label}
+                            </a>
+                        ))}
+                    </div>
+                    <div className="flex flex-col gap-2">
+                        <span className="text-neutral-500 mb-1 font-mono">[Navigation]</span>
+                        {footer.navigation.map((item) => (
+                            <a
+                                key={item.label}
+                                href={item.href}
+                                className="hover:text-neutral-400 transition-colors"
+                            >
+                                {item.label}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <div className="w-full text-center mt-16 overflow-hidden">
+                <h1 className="text-[8vw] font-black leading-none tracking-tight select-none uppercase">
+                    maharat.tech
+                </h1>
+            </div>
+        </footer>
+    );
+}
+
+export default React.memo(Footer);
+</file>
+
+<file path="src/app/components/hero-section.tsx">
+import React from 'react'
+
+function HeroSection() {
+    return (
+        <main className='min-w-full h-screen bg-red-400'>
+            hero
+        </main>
+    )
+}
+
+export default React.memo(HeroSection)
+</file>
+
+<file path="src/app/components/infinite-marquee.tsx">
+'use client';
+import React from 'react';
+import { motion } from 'framer-motion';
+import data from '../../../public/data.json';
+
+const { row1, row2 } = data.marquee;
+
+function InfiniteMarquee() {
+    return (
+        <div className="w-full py-5 overflow-hidden flex flex-col space-y-5">
+
+            <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <motion.div
+                    animate={{ x: ['0%', '-50%'] }}
+                    transition={{
+                        repeat: Infinity,
+                        ease: 'linear',
+                        duration: 20,
+                    }}
+                    className="flex flex-nowrap gap-4 shrink-0 pr-4"
+                >
+                    {[...row1, ...row1].map((item, index) => (
+                        <div
+                            key={index}
+                            className="text-white/90 text-sm font-medium whitespace-nowrap flex items-center gap-2 transition-colors"
+                        >
+                            {item}
+                        </div>
+                    ))}
+                </motion.div>
+            </div>
+
+            <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <motion.div
+                    animate={{ x: ['-50%', '0%'] }}
+                    transition={{
+                        repeat: Infinity,
+                        ease: 'linear',
+                        duration: 20,
+                    }}
+                    className="flex flex-nowrap gap-4 shrink-0 pr-4"
+                >
+                    {[...row2, ...row2].map((item, index) => (
+                        <div
+                            key={index}
+                            className="text-white/90 text-sm font-medium whitespace-nowrap flex items-center gap-2 transition-colors"
+                        >
+                            {item}
+                        </div>
+                    ))}
+                </motion.div>
+            </div>
+        </div>
+    );
+}
+
+export default React.memo(InfiniteMarquee);
+</file>
+
+<file path="src/app/components/nav-bar.tsx">
+import React from 'react'
+import data from '../../../public/data.json';
+
+const { nav } = data;
+const NAV_ITEMS = nav.links
+
+function Navbar() {
+    return (
+        <nav className='fixed top-3 w-full flex justify-center'>
+            <ul className='flex gap-4'>
+                {NAV_ITEMS.map(item => (
+                    <li key={item.label}>{item.label}</li>
+                ))}
+            </ul>
+        </nav>
+    )
+}
+
+export default React.memo(Navbar)
+</file>
+
+<file path="src/app/components/pricing-section.tsx">
+import Content from '@/shared/_components/content'
+import React from 'react'
+import data from '../../../public/data.json'
+import Container from '@/shared/_components/container'
+import H1 from '@/shared/_components/h1'
+
+const { pricing } = data
+
+function PricingSection() {
+    const [starter, premium] = pricing.plans
+
+    return (
+        <Container>
+            <H1 subtitle={pricing.subtitle}>
+                {pricing.title}
+            </H1>
+            <Content className='bg-[#111111] grid grid-cols-2 p-3'>
+                <div className='w-full h-full p-6 flex flex-col justify-between text-white'>
+                    <div>
+                        <div className='flex justify-between items-center mb-4 pb-4 border-b border-white/10'>
+                            <h3 className='text-xl font-bold'>{starter.name}</h3>
+                            <div className='w-8 h-8 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-xs font-bold'>
+                                ✓
+                            </div>
+                        </div>
+
+                        <div className='mb-4'>
+                            <span className='text-3xl font-extrabold'>{starter.price}</span>
+                        </div>
+
+                        <p className='text-neutral-400 text-xs leading-relaxed mb-6'>
+                            {starter.description}
+                        </p>
+
+                        <ul className='space-y-3'>
+                            {starter.features.map((feature, idx) => (
+                                <li key={idx} className='flex items-center gap-2.5 text-xs text-neutral-300'>
+                                    <svg
+                                        width='14'
+                                        height='14'
+                                        viewBox='0 0 24 24'
+                                        fill='none'
+                                        stroke='currentColor'
+                                        strokeWidth='2.5'
+                                        strokeLinecap='round'
+                                        strokeLinejoin='round'
+                                        className='shrink-0'
+                                    >
+                                        <polyline points='20 6 9 17 4 12' />
+                                    </svg>
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+
+                <div className='w-full h-full bg-white rounded-lg p-6 flex flex-col justify-between text-black'>
+                    <div>
+                        <div className='flex justify-between items-center mb-4 pb-4 border-b border-black/10'>
+                            <h3 className='text-xl font-bold'>{premium.name}</h3>
+                            <div className='w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-xs font-bold'>
+                                ★
+                            </div>
+                        </div>
+
+                        <div className='mb-4'>
+                            <span className='text-3xl font-extrabold'>{premium.price}</span>
+                        </div>
+
+                        <p className='text-neutral-600 text-xs leading-relaxed mb-6'>
+                            {premium.description}
+                        </p>
+
+                        <ul className='space-y-3'>
+                            {premium.features.map((feature, idx) => (
+                                <li key={idx} className='flex items-center gap-2.5 text-xs text-neutral-800 font-medium'>
+                                    <svg
+                                        width='14'
+                                        height='14'
+                                        viewBox='0 0 24 24'
+                                        fill='none'
+                                        stroke='currentColor'
+                                        strokeWidth='2.5'
+                                        strokeLinecap='round'
+                                        strokeLinejoin='round'
+                                        className='shrink-0'
+                                    >
+                                        <polyline points='20 6 9 17 4 12' />
+                                    </svg>
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </Content>
+        </Container>
+
+    )
+}
+
+export default React.memo(PricingSection)
+</file>
+
+<file path="src/app/components/recent-projects.tsx">
+import Container from '@/shared/_components/container'
+import Content from '@/shared/_components/content'
+import H1 from '@/shared/_components/h1'
+import React from 'react'
+
+function RecentProjects() {
+    return (
+        <Container className='space-y-5'>
+            <H1>
+                Recent Projects
+            </H1>
+            <Content className='bg-red-400'>
+            </Content>
+        </Container>
+    )
+}
+
+export default RecentProjects
+</file>
+
+<file path="src/app/components/testimonials.tsx">
+'use client';
+import React from 'react';
+import Image from 'next/image';
+import { motion, Variants } from 'framer-motion';
+import data from '../../../public/data.json';
+import Container from '@/shared/_components/container';
+import H1 from '@/shared/_components/h1';
+import Content from '@/shared/_components/content';
+
+const { testimonials } = data;
+
+const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.12,
+        },
+    },
+};
+
+const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.5, ease: 'easeOut' },
+    },
+};
+
+function Testimonials() {
+    return (
+        <Container>
+            <H1>Process is every thing</H1>
+            <Content className=''>
+                <motion.div
+                    variants={containerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: '-50px' }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl w-full"
+                >
+                    {testimonials.map((t) => (
+                        <motion.article
+                            key={t.id}
+                            variants={itemVariants}
+                            className="bg-[#111111] rounded-lg p-6 flex flex-col justify-between hover:border-white/20 hover:bg-[#161616] transition-all duration-300"
+                        >
+                            <div>
+                                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-white/70">
+                                    <svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 4-2 6-4 6" />
+                                        <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 4-2 6-4 6" />
+                                    </svg>
+                                </div>
+                                <p className="text-neutral-300 text-sm leading-relaxed mb-6 font-normal">
+                                    "{t.quote}"
+                                </p>
+                            </div>
+                        </motion.article>
+                    ))}
+                </motion.div>
+            </Content>
+        </Container>
+    );
+}
+
+export default React.memo(Testimonials);
+</file>
+
+<file path="src/shared/_components/container.tsx">
+import React, { HTMLAttributes, ReactNode } from 'react';
+
+interface ContainerProps extends HTMLAttributes<HTMLHeadingElement> {
+    children?: ReactNode;
+    className?: string;
+}
+
+function Container({ children, className = '', ...props }: ContainerProps) {
+    return (
+        <main className="h-screen w-full flex flex-col justify-center items-center py-6">
+            {children}
+        </main>
+    );
+}
+
+export default React.memo(Container);
+</file>
+
+<file path="src/shared/_components/content.tsx">
+import React, { HTMLAttributes, ReactNode } from 'react';
+
+interface ContentProps extends HTMLAttributes<HTMLHeadingElement> {
+    children?: ReactNode;
+    className?: string;
+}
+
+function Content({ children, className = '', ...props }: ContentProps) {
+    return (
+        <section className={`h-[500px] w-full rounded-lg ${className}`}>
+            {children}
+        </section>
+    );
+}
+
+export default React.memo(Content);
+</file>
+
+<file path="src/shared/_components/h1.tsx">
+import React, { HTMLAttributes, ReactNode } from 'react';
+
+interface HeaderProps extends HTMLAttributes<HTMLHeadingElement> {
+    children: ReactNode;
+    subtitle?: string;
+    className?: string;
+}
+
+function H1({ children, subtitle, className = '', ...props }: HeaderProps) {
+    return (
+        <div className="w-full flex flex-col justify-center items-center gap-2 pb-10 text-center">
+            <h1 className={`text-4xl font-bold ${className}`} {...props}>
+                {children}
+            </h1>
+            {subtitle && (
+                <p className="text-neutral-400 text-sm md:text-base max-w-xl font-normal">
+                    {subtitle}
+                </p>
+            )}
+        </div>
+    );
+}
+
+export default React.memo(H1);
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="src/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+li,
+button {
+  cursor: pointer;
+}
+</file>
+
+<file path="src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import NavBar from "./components/nav-bar";
+import Footer from "./components/footer";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Create Next App",
+  description: "Generated by create next app",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <NavBar />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="src/app/page.tsx">
+import AboutSection from './components/about/about-section'
+import HeroSection from './components/hero-section'
+import InfiniteMarquee from './components/infinite-marquee'
+import PricingSection from './components/pricing-section'
+import RecentProjects from './components/recent-projects'
+import Testimonials from './components/testimonials'
+
+function Home() {
+  return (
+    <main className='w-full h-full flex flex-col items-center'>
+      <HeroSection />
+      <div className='max-w-5xl w-full'>
+        <AboutSection />
+        <InfiniteMarquee />
+        <RecentProjects />
+        <Testimonials />
+        <PricingSection />
+      </div>
+    </main>
+  )
+}
+
+export default Home
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "framer-motion": "^12.42.2",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>

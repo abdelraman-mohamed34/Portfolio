@@ -1,0 +1,216 @@
+{
+    "nav": {
+        "logo": "Portfolio",
+        "links": [
+            {
+                "label": "About",
+                "href": "#about"
+            },
+            {
+                "label": "Services",
+                "href": "#services"
+            },
+            {
+                "label": "Projects",
+                "href": "#projects"
+            },
+            {
+                "label": "Testimonials",
+                "href": "#testimonials"
+            }
+        ],
+        "cta": {
+            "label": "Get in Touch",
+            "href": "#contact"
+        }
+    },
+    "projects": [
+        {
+            "id": 1,
+            "title": "RGM Partners",
+            "domain": "rgmpartners.com",
+            "tech": [
+                "React",
+                "Next.js",
+                "Tailwind"
+            ],
+            "metrics": {
+                "val": "99+",
+                "label": "Lighthouse Score"
+            },
+            "arch": {
+                "val": "Multi-tenant",
+                "label": "Scalable Flow"
+            },
+            "description": "A dynamic web application featuring modular architecture, seamless state orchestration, and fluid scroll interactions.",
+            "badge": "Live Architecture",
+            "feature": {
+                "title": "Engineered Feature",
+                "desc": "Scroll down smoothly to flip the card and explore the next project architecture."
+            }
+        },
+        {
+            "id": 2,
+            "title": "Medical Platform MVP",
+            "domain": "medplatform.io",
+            "tech": [
+                "TypeScript",
+                "Supabase",
+                "Framer"
+            ],
+            "metrics": {
+                "val": "PostgreSQL",
+                "label": "Relational DB"
+            },
+            "arch": {
+                "val": "Row Level",
+                "label": "RLS Policies Active"
+            },
+            "description": "High-availability multi-client backend platform integrated with Supabase, tailored for dynamic medical workflows.",
+            "badge": "Backend Architecture",
+            "feature": {
+                "title": "Production Ready",
+                "desc": "Engineered for concurrent user access and low-latency database queries."
+            }
+        },
+        {
+            "id": 3,
+            "title": "NovaScale Analytics",
+            "domain": "novascale.io",
+            "tech": [
+                "Next.js",
+                "Tailwind",
+                "Zod"
+            ],
+            "metrics": {
+                "val": "1M+",
+                "label": "Processed Rows"
+            },
+            "arch": {
+                "val": "Web Workers",
+                "label": "High Performance"
+            },
+            "description": "A high-performance client-side search engine capable of processing millions of product records smoothly.",
+            "badge": "Data Processing",
+            "feature": {
+                "title": "Optimized Search",
+                "desc": "Leveraging multi-threading with Web Workers and Binary Search algorithms."
+            }
+        }
+    ],
+    "testimonials": [
+        {
+            "id": "1",
+            "quote": "Working together was a seamless experience. The website design and dynamic animations exceeded our expectations.",
+            "author": "Sarah Jenkins",
+            "role": "CEO at TechStart",
+            "avatar": "/avatars/sarah.jpg"
+        },
+        {
+            "id": "2",
+            "quote": "Delivered high-performance code and solved complex logical workflows easily. Highly recommended for modern web apps.",
+            "author": "Michael Chen",
+            "role": "Product Manager",
+            "avatar": "/avatars/michael.jpg"
+        },
+        {
+            "id": "3",
+            "quote": "The engineering depth and clean architecture provided for our dynamic backend made a massive difference in system responsiveness.",
+            "author": "Alex Rivera",
+            "role": "Lead Architect at NovaScale",
+            "avatar": "/avatars/alex.jpg"
+        },
+        {
+            "id": "4",
+            "quote": "Exceptional attention to micro-interactions and scroll orchestration. The whole user experience feels insanely fluid and premium.",
+            "author": "Elena Rostova",
+            "role": "Design Director",
+            "avatar": "/avatars/elena.jpg"
+        },
+        {
+            "id": "5",
+            "quote": "Transformed our complex multi-tenant database structure into a blazing-fast, scalable frontend experience without a single hitch.",
+            "author": "David Vance",
+            "role": "CTO at HealthPulse",
+            "avatar": "/avatars/david.jpg"
+        }
+    ],
+    "marquee": {
+        "row1": [
+            "n8n Workflows",
+            "Wireframing",
+            "Copywriting",
+            "CMS Setup",
+            "Automation"
+        ],
+        "row2": [
+            "SEO Optimization",
+            "Framer Expert",
+            "WhatsApp Bots",
+            "Landing Pages",
+            "Custom Code"
+        ]
+    },
+    "pricing": {
+        "title": "Flexible Pricing for Every Stage",
+        "subtitle": "Whether you're launching an MVP or scaling a brand, I have a plan for you.",
+        "plans": [
+            {
+                "id": "starter",
+                "name": "Starter Kit",
+                "price": "$599",
+                "description": "Premium templates & essential features for businesses ready to launch fast.",
+                "isPopular": false,
+                "features": [
+                    "Premium Template Design",
+                    "3 Pages",
+                    "2 Rounds of Revisions",
+                    "Basic SEO Setup",
+                    "Fully Responsive",
+                    "Email Support"
+                ]
+            },
+            {
+                "id": "premium",
+                "name": "Premium",
+                "price": "$1,299",
+                "description": "Full custom development tailored for high-performance and scalable platforms.",
+                "isPopular": true,
+                "features": [
+                    "Custom Design & Animations",
+                    "Unlimited Pages",
+                    "Advanced Dynamic Logic",
+                    "Full SEO & Performance Tuning",
+                    "Priority 24/7 Support"
+                ]
+            }
+        ]
+    },
+    "footer": {
+        "email": "abdelraman.mohamed34@gmail.com",
+        "socials": [
+            {
+                "label": "Instagram",
+                "href": "#"
+            },
+            {
+                "label": "LinkedIn",
+                "href": "#"
+            },
+            {
+                "label": "X / Twitter",
+                "href": "#"
+            }
+        ],
+        "navigation": [
+            {
+                "label": "Projects",
+                "href": "#projects"
+            },
+            {
+                "label": "Pricing",
+                "href": "#pricing"
+            }
+        ]
+    }
+}
