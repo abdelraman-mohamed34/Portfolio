@@ -9,7 +9,7 @@ import {
 } from 'framer-motion';
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
-import data from "../../../public/data.json";
+import data from "./../../public/data.json";
 
 interface Project {
     id?: string | number;

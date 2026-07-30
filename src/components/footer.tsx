@@ -1,7 +1,7 @@
 'use client';
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import { handleScroll } from './nav-bar';
 
 interface FooterItem {

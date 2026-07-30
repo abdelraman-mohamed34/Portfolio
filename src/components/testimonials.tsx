@@ -1,7 +1,7 @@
 'use client';
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
 

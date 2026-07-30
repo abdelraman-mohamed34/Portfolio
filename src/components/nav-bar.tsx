@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import data from '@/../public/data.json';
 
@@ -103,31 +103,44 @@ function NavLink({ href, label }: { href: string; label: string }) {
 
 function Navbar() {
     const { scrollY } = useScroll();
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    // حماية كاملة لمنع قراءة window أثناء الـ SSR
+    const windowHeight = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+    const navY = useTransform(scrollY, [0, windowHeight * 0.5], [-40, 0]);
+    const navOpacity = useTransform(scrollY, [0, windowHeight * 0.5], [0, 1]);
 
     const backgroundColor = useTransform(
         scrollY,
-        [0, 50],
-        ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.5)']
+        [0, windowHeight * 0.5 + 50],
+        ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.6)']
     );
 
     const backdropBlur = useTransform(
         scrollY,
-        [0, 50],
+        [0, windowHeight * 0.5 + 50],
         ['blur(0px)', 'blur(16px)']
     );
 
     const borderOpacity = useTransform(
         scrollY,
-        [0, 50],
+        [0, windowHeight * 0.5 + 50],
         ['rgba(255, 255, 255, 0)', 'rgba(255, 255, 255, 0.1)']
     );
 
+    if (!isMounted) {
+        return null; // منع إظهار الناف بار على السيرفر تماماً
+    }
+
     return (
         <motion.header
-            initial={{ y: -30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed sm:top-5 top-2 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl flex justify-center px-4"
+            style={{ y: navY, opacity: navOpacity }}
+            className="fixed left-1/2 -translate-x-1/2 z-50 w-full flex justify-center pointer-events-none"
         >
             <motion.nav
                 style={{
@@ -135,9 +148,12 @@ function Navbar() {
                     backdropFilter: backdropBlur,
                     borderColor: borderOpacity,
                 }}
-                className="flex w-full items-center justify-center rounded-full px-12 sm:py-3.5 py-2 text-white text-xs md:text-sm transition-all"
+                className="flex w-full items-center justify-center sm:justify-between px-12 sm:py-3.5 py-2 text-white text-xs md:text-sm transition-all pointer-events-auto shadow-sm"
             >
-                <ul className="flex items-center sm:gap-6 gap-2 justify-center">
+                <div className="sm:flex hidden gap-4 items-center">
+                    <span className="font-bold uppercase tracking-wider">Momentum</span>
+                </div>
+                <ul className="flex items-center sm:gap-4 gap-1 justify-center">
                     {nav.links.map((item) => (
                         <li key={item.label}>
                             <NavLink href={item.href} label={item.label} />

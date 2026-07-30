@@ -1,7 +1,7 @@
 'use client'
 import React, { ReactNode } from 'react';
-import { containerVariants } from '@/app/components/about/about-header';
 import { motion, HTMLMotionProps } from 'framer-motion';
+import { containerVariants } from '@/components/about/about-header';
 
 interface HeaderProps extends Omit<HTMLMotionProps<"h1">, "children"> {
     children: ReactNode;

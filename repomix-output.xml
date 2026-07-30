@@ -631,7 +631,7 @@ export default React.memo(AboutSection);
 'use client';
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import { handleScroll } from './nav-bar';
 
 interface FooterItem {
@@ -922,7 +922,7 @@ export default React.memo(HeroSection);
 'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 
 const { row1, row2 } = data.marquee;
 
@@ -1122,7 +1122,7 @@ export default React.memo(Navbar);
 import Content from '@/shared/_components/content';
 import React from 'react';
 import { motion } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
 
@@ -1528,7 +1528,7 @@ export default function RecentProjects() {
 'use client';
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
 

@@ -2,7 +2,7 @@
 import Content from '@/shared/_components/content';
 import React from 'react';
 import { motion } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
 

@@ -50,3 +50,15 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+@font-face {
+  font-family: 'BebasNeueLocal';
+  src: url('/fonts/Bebas Neue/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-bebas: 'BebasNeueLocal', sans-serif;
+}

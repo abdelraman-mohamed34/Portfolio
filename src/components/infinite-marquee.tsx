@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
-import data from '../../../public/data.json';
+import data from './../../public/data.json';
 
 const { row1, row2 } = data.marquee;
 
