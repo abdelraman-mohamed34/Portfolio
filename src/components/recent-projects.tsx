@@ -33,10 +33,10 @@ export default function RecentProjects() {
         offset: ['start start', 'end end'],
     });
 
-    // High Responsiveness Physics (Snappy & Direct)
+    // 🌊 Smooth & Slower Physics Dynamics
     const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 350,
-        damping: 25,
+        stiffness: 180, // تقليل الصلابة لجعل الحركة أبطأ وهادئة
+        damping: 35,    // زيادة التخميد لمنع التسارع الفجائي
         restDelta: 0.001,
     });
 
@@ -46,20 +46,20 @@ export default function RecentProjects() {
     /* =========================================================
        TIMELINE & EXPANSION ANIMATIONS
        ========================================================= */
-    const innerScrollY = useTransform(smoothProgress, [0, 0.08, 0.38, 0.42], ['0%', '0%', '-25%', '-25%']);
+    const innerScrollY = useTransform(smoothProgress, [0, 0.1, 0.38, 0.42], ['0%', '0%', '-25%', '-25%']);
     const secondInnerScrollY = useTransform(smoothProgress, [0.58, 0.64, 0.92, 1], ['0%', '0%', '-25%', '-25%']);
 
-    // 🚀 Shoot Expansion: مدى ضيق جداً (0.01 لـ 0.03) للانفجار اللحظي للصورة الأولى
+    // 🐢 Smooth & Slow Expansion: استخدام نطاق أوسع لتأخير وتنعيم الفتح
     const clipPathFirst = useTransform(
         smoothProgress,
-        [0.01, 0.03],
+        [0.08, 0.35], // نطاق أوسع يضمن استغراق مسافة سكرول أطول للانفتاح
         ['inset(65% 5% 5% 5% round 16px)', 'inset(0% 0% 0% 0% round 16px)']
     );
 
-    // 🚀 Shoot Expansion: فتح لحظي للصورة الثانية فور انتهاء الـ Flip
+    // 🐢 Smooth & Slow Expansion للبطاقة الثانية
     const clipPathSecond = useTransform(
         smoothProgress,
-        [0.59, 0.61],
+        [0.60, 0.85],
         ['inset(65% 5% 5% 5% round 16px)', 'inset(0% 0% 0% 0% round 16px)']
     );
 
@@ -177,13 +177,13 @@ export default function RecentProjects() {
                                             </motion.div>
                                         </div>
 
-                                        {/* Fast Expanding Image Overlay (-inset-[1px] covers the outer border completely) */}
+                                        {/* Expanding Image Overlay */}
                                         {project.banner && project.banner.trim() !== '' ? (
                                             <motion.div
                                                 style={{
                                                     clipPath: clipAnimation,
                                                 }}
-                                                className="absolute -inset-[1px] z-30 pointer-events-none rounded-2xl overflow-hidden will-change-[clip-path]"
+                                                className="absolute -inset-[1px] z-30 pointer-events-none rounded-2xl overflow-hidden transform-gpu will-change-[clip-path]"
                                             >
                                                 <Image
                                                     src={project.banner}
@@ -193,7 +193,7 @@ export default function RecentProjects() {
                                                     className="object-cover"
                                                     priority={index === 0}
                                                 />
-                                                {/* Text Overlay Gradient so title stays readable */}
+                                                {/* Text Overlay Gradient */}
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6">
                                                     <h3 className="text-white font-bold text-xl sm:text-2xl drop-shadow-md">
                                                         {project.title}
