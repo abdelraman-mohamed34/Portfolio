@@ -2,87 +2,98 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { motion, useMotionValue, useTransform, useSpring, animate } from 'framer-motion';
+import Image from 'next/image';
 
 interface CardItem {
     id: number;
     title: string;
     role: string;
     image: string;
+    isOwner?: boolean;
 }
 
 const CARDS_DATA: CardItem[] = [
-    { id: 1, title: 'Eli Zohadan', role: 'Curator', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80' },
-    { id: 2, title: 'Biance Ramirez', role: 'Artist', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80' },
-    { id: 3, title: 'Marco Bennett', role: 'Director', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80' },
-    { id: 4, title: 'Elena Rostova', role: 'Designer', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80' },
-    { id: 5, title: 'Alex Rivers', role: 'Developer', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80' },
-    { id: 6, title: 'Sarah Jenkins', role: 'Producer', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80' },
-    { id: 7, title: 'David Miller', role: 'Animator', image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&q=80' },
-    { id: 8, title: 'Chloe Grace', role: 'Creative', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80' },
+    { id: 2, title: 'HyperSearch Engine', role: 'Web Workers & TSX', image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80' },
+    { id: 3, title: 'Aether Medical MVP', role: 'Next.js & Supabase', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80' },
+    { id: 4, title: 'NovaScale UI', role: 'React & Tailwind V4', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80' },
+    {
+        id: 1,
+        title: 'Abdelrahman M.',
+        role: 'Frontend Architect',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80',
+        isOwner: true
+    },
+    { id: 5, title: 'Pulse Core Engine', role: 'Rust Systems & MySQL', image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&q=80' },
+    { id: 6, title: 'Apex Dashboard', role: 'Redux Toolkit & Zod', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80' },
+    { id: 7, title: 'Nexus Portal', role: 'TypeScript Architecture', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&q=80' },
 ];
 
-const RADIUS = 200;
-const PERSPECTIVE_VAL = '1400px';
-const AUTO_PLAY_INTERVAL = 2000;
+const RADIUS = 210;
+const PERSPECTIVE_VAL = '1100px';
+const AUTO_PLAY_INTERVAL = 3200;
+const CARD_SPACING = 190;
 
 export default function ThreeDCarousel() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const [isMounted, setIsMounted] = useState(false);
+    const [animState, setAnimState] = useState<'hero' | 'border' | 'drop' | 'align' | 'wrap' | 'ready'>('hero');
     const [isInteracting, setIsInteracting] = useState(false);
 
-    // استخدام Hooks داخل الكومبوننت بأمان تام بعد الـ Mount
-    const x = useMotionValue(0);
-    const rotationValue = useTransform(x, [-400, 400], [-360, 360]);
-    const smoothRotation = useSpring(rotationValue, { damping: 35, stiffness: 120 });
+    const dragX = useMotionValue(0);
+    const rotationTarget = useTransform(dragX, [-500, 500], [-360, 360]);
+    const smoothRotation = useSpring(rotationTarget, { damping: 26, stiffness: 80 });
 
     const count = CARDS_DATA.length;
+    const centerIndex = Math.floor(count / 2);
     const angleStep = 360 / count;
 
     useEffect(() => {
-        setIsMounted(true);
+        const t1 = setTimeout(() => setAnimState('border'), 900);
+        const t2 = setTimeout(() => setAnimState('drop'), 1700);
+        const t3 = setTimeout(() => setAnimState('align'), 2400);
+        const t4 = setTimeout(() => setAnimState('wrap'), 3500);
+        const t5 = setTimeout(() => setAnimState('ready'), 4600);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+            clearTimeout(t4);
+            clearTimeout(t5);
+        };
     }, []);
 
     const snapToNearestCard = useCallback(() => {
-        const currentRot = rotationValue.get();
+        const currentRot = rotationTarget.get();
         const nearestIndex = Math.round(currentRot / angleStep);
         const targetRot = nearestIndex * angleStep;
 
-        animate(rotationValue, targetRot, {
+        animate(dragX, (targetRot / 360) * 500, {
             type: 'spring',
-            damping: 30,
-            stiffness: 130,
+            damping: 24,
+            stiffness: 110,
         });
-    }, [rotationValue, angleStep]);
+    }, [dragX, rotationTarget, angleStep]);
 
     useEffect(() => {
-        if (!isMounted || isInteracting) return;
+        if (animState !== 'ready' || isInteracting) return;
 
         const interval = setInterval(() => {
-            const currentRot = rotationValue.get();
+            const currentRot = rotationTarget.get();
             const nearestIndex = Math.round(currentRot / angleStep);
             const targetRot = (nearestIndex - 1) * angleStep;
 
-            animate(rotationValue, targetRot, {
-                type: 'spring',
-                damping: 25,
-                stiffness: 100,
+            animate(dragX, (targetRot / 360) * 500, {
+                duration: 1.3,
+                ease: [0.25, 1, 0.5, 1],
             });
         }, AUTO_PLAY_INTERVAL);
 
         return () => clearInterval(interval);
-    }, [isMounted, isInteracting, rotationValue, angleStep]);
-
-    // إرجاع عنصر فارغ تماماً أثناء مرحلة الـ SSR والـ Prerendering لمنع خطأ الـ window
-    if (!isMounted) {
-        return <div className="absolute inset-0 w-full h-full pointer-events-none" />;
-    }
+    }, [animState, isInteracting, dragX, rotationTarget, angleStep]);
 
     return (
-        <motion.div
+        <div
             ref={containerRef}
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="absolute inset-0 w-full h-full flex items-center justify-center select-none z-30 pointer-events-auto overflow-hidden"
         >
             <div
@@ -90,64 +101,93 @@ export default function ThreeDCarousel() {
                 style={{ perspective: PERSPECTIVE_VAL, transformStyle: 'preserve-3d' }}
             >
                 <div
-                    className="relative flex items-center justify-center translate-y-10"
+                    className="relative flex items-center justify-center translate-y-6"
                     style={{
-                        transform: 'rotateX(15deg) rotateZ(-15deg)',
+                        transform: (animState === 'wrap' || animState === 'ready') ? 'rotateX(10deg) rotateZ(-13deg)' : 'rotateX(0deg) rotateZ(0deg)',
                         transformStyle: 'preserve-3d',
+                        transition: 'transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
                     }}
                 >
                     <motion.div
-                        drag="x"
+                        drag={animState === 'ready' ? 'x' : false}
                         dragConstraints={{ left: 0, right: 0 }}
                         dragElastic={0}
                         onDragStart={() => setIsInteracting(true)}
-                        onDrag={(_, info) => x.set(x.get() + info.delta.x * 1.5)}
+                        onDrag={(_, info) => dragX.set(dragX.get() + info.delta.x * 1.1)}
                         onDragEnd={() => {
                             setIsInteracting(false);
                             snapToNearestCard();
                         }}
                         style={{
-                            rotateY: smoothRotation,
+                            rotateY: animState === 'ready' ? smoothRotation : 0,
                             transformStyle: 'preserve-3d',
                         }}
-                        className="relative flex items-center justify-center"
+                        className="relative flex items-center justify-center cursor-grab active:cursor-grabbing transform-gpu"
                     >
                         {CARDS_DATA.map((card, index) => {
-                            const angle = index * angleStep;
+                            const offsetFromCenter = index - centerIndex;
+                            const cardAngle = offsetFromCenter * angleStep;
+                            const flatXOffset = offsetFromCenter * CARD_SPACING;
+                            const isOwnerCard = card.isOwner;
+
+                            const isFlat = animState === 'hero' || animState === 'border' || animState === 'drop' || animState === 'align';
+                            const isVisible = isOwnerCard || (animState !== 'hero' && animState !== 'border');
+
+                            let transformString = '';
+                            let scaleVal = 1;
+
+                            if (isOwnerCard) {
+                                if (animState === 'hero') {
+                                    scaleVal = 1.7;
+                                    transformString = `translateX(0px) translateY(0px) translateZ(250px) rotateY(0deg)`;
+                                } else if (isFlat) {
+                                    scaleVal = 1;
+                                    transformString = `translateX(0px) translateY(0px) translateZ(0px) rotateY(0deg)`;
+                                } else {
+                                    scaleVal = 1;
+                                    transformString = `translateX(0px) translateY(0px) rotateY(0deg) translateZ(${RADIUS}px)`;
+                                }
+                            } else {
+                                if (animState === 'hero' || animState === 'border') {
+                                    transformString = `translateX(${flatXOffset}px) translateY(-800px) translateZ(0px) rotateY(0deg)`;
+                                } else if (isFlat) {
+                                    transformString = `translateX(${flatXOffset}px) translateY(0px) translateZ(0px) rotateY(0deg)`;
+                                } else {
+                                    transformString = `translateX(0px) translateY(0px) rotateY(${cardAngle}deg) translateZ(${RADIUS}px)`;
+                                }
+                            }
+
+                            const transitionDelay = !isOwnerCard && isFlat ? Math.abs(offsetFromCenter) * 0.11 : 0;
 
                             return (
-                                <motion.div
+                                <div
                                     key={card.id}
                                     style={{
-                                        transform: `rotateY(${angle}deg) translateZ(${RADIUS}px)`,
+                                        transform: `${transformString} scale(${scaleVal})`,
                                         transformStyle: 'preserve-3d',
+                                        transition: `transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) ${transitionDelay}s, opacity 0.6s ease ${transitionDelay}s`,
+                                        opacity: isVisible ? 1 : 0,
+                                        pointerEvents: isVisible ? 'auto' : 'none',
                                     }}
-                                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[220px] bg-[#111111]/95 border border-white/20 rounded-xl p-3 flex flex-col justify-between backdrop-blur-md text-white pointer-events-auto cursor-grab active:cursor-grabbing"
+                                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] sm:w-[180px] h-[250px] sm:h-[270px] rounded-xl overflow-hidden p-3.5 flex flex-col justify-between backdrop-blur-xl text-white shadow-2xl bg-[#0d0d0d] transition-colors duration-300 ${isOwnerCard ? 'z-50 shadow-[0_10px_40px_rgba(0,0,0,0.8)]' : ''}`}
                                 >
-                                    <div className="flex justify-between items-center text-[10px] text-neutral-400 font-mono">
-                                        <span>0{card.id}</span>
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d00]" />
-                                    </div>
 
-                                    <div>
-                                        <h3 className="text-xs font-bold tracking-wide truncate">{card.title}</h3>
-                                        <p className="text-[10px] text-neutral-400 mt-0.5">{card.role}</p>
-                                    </div>
-
-                                    <div className="w-full h-24 bg-neutral-900 rounded-lg overflow-hidden border border-white/10 relative">
-                                        <img
-                                            src={card.image}
-                                            alt={card.title}
-                                            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-[#ff4d00]/25 to-transparent pointer-events-none" />
-                                    </div>
-                                </motion.div>
+                                    {/* Image Container */}
+                                    <Image
+                                        src={card.image}
+                                        alt={card.title}
+                                        fill
+                                        draggable={false}
+                                        priority={isOwnerCard || index < 3}
+                                        sizes="250px"
+                                        className={`object-cover transition-all duration-500 ${!isOwnerCard ? 'grayscale group-hover:grayscale-0 scale-100 group-hover:scale-105' : ''}`}
+                                    />
+                                </div>
                             );
                         })}
                     </motion.div>
                 </div>
-            </div>
-        </motion.div>
+            </div >
+        </div >
     );
 }
