@@ -10,11 +10,13 @@ import {
 import Container from '@/shared/_components/container';
 import H1 from '@/shared/_components/h1';
 import data from "./../../public/data.json";
+import Image from 'next/image';
 
 interface Project {
     id?: string | number;
     title: string;
     domain: string;
+    banner?: string;
     metrics: { val: string; label: string };
     arch: { val: string; label: string };
     tech: string[];
@@ -31,10 +33,10 @@ export default function RecentProjects() {
         offset: ['start start', 'end end'],
     });
 
-    // Smooth physics for high refresh displays
+    // High Responsiveness Physics (Snappy & Direct)
     const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 220,
-        damping: 32,
+        stiffness: 350,
+        damping: 25,
         restDelta: 0.001,
     });
 
@@ -42,38 +44,30 @@ export default function RecentProjects() {
     const bgTextX = useTransform(smoothProgress, [0, 1], ['0%', '-40%']);
 
     /* =========================================================
-       PERFECT TIMELINE ORCHESTRATION (No Glitch & Perfect Pacing)
+       TIMELINE & EXPANSION ANIMATIONS
        ========================================================= */
     const innerScrollY = useTransform(smoothProgress, [0, 0.08, 0.38, 0.42], ['0%', '0%', '-25%', '-25%']);
     const secondInnerScrollY = useTransform(smoothProgress, [0.58, 0.64, 0.92, 1], ['0%', '0%', '-25%', '-25%']);
 
-    // Clean 3D Flip Math
+    // 🚀 Shoot Expansion: مدى ضيق جداً (0.01 لـ 0.03) للانفجار اللحظي للصورة الأولى
+    const clipPathFirst = useTransform(
+        smoothProgress,
+        [0.01, 0.03],
+        ['inset(65% 5% 5% 5% round 16px)', 'inset(0% 0% 0% 0% round 16px)']
+    );
+
+    // 🚀 Shoot Expansion: فتح لحظي للصورة الثانية فور انتهاء الـ Flip
+    const clipPathSecond = useTransform(
+        smoothProgress,
+        [0.59, 0.61],
+        ['inset(65% 5% 5% 5% round 16px)', 'inset(0% 0% 0% 0% round 16px)']
+    );
+
     const cardRotateX = useTransform(smoothProgress, [0.42, 0.58], [0, 180]);
     const cardScale = useTransform(smoothProgress, [0.42, 0.5, 0.58], [1, 0.94, 1]);
 
-    // Glass Reflection Lens
     const shineOpacity = useTransform(smoothProgress, [0.43, 0.5, 0.57], [0, 1, 0]);
     const shineX = useTransform(smoothProgress, [0.42, 0.58], ['-100%', '200%']);
-
-    // Interactive Mouse Tilt
-    const mouseX = useSpring(0, { stiffness: 150, damping: 20 });
-    const mouseY = useSpring(0, { stiffness: 150, damping: 20 });
-
-    function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        const mouseXVal = e.clientX - rect.left - width / 2;
-        const mouseYVal = e.clientY - rect.top - height / 2;
-
-        mouseX.set((mouseXVal / width) * 8);
-        mouseY.set((mouseYVal / height) * -8);
-    }
-
-    function handleMouseLeave() {
-        mouseX.set(0);
-        mouseY.set(0);
-    }
 
     return (
         <section ref={targetRef} className="relative h-[400vh]">
@@ -104,35 +98,24 @@ export default function RecentProjects() {
                     </div>
 
                     {/* 3D Container */}
-                    <div
-                        className="w-full flex justify-center items-center [perspective:1400px]"
-                        onMouseMove={handleMouseMove}
-                        onMouseLeave={handleMouseLeave}
-                    >
+                    <div className="w-full flex justify-center items-center [perspective:1400px]">
                         <motion.div
                             style={{
                                 rotateX: cardRotateX,
-                                rotateY: mouseX,
                                 scale: cardScale,
                             }}
-                            className="relative w-full max-w-3xl h-[72vh] sm:h-[60vh] max-h-[520px] sm:max-h-[460px] min-h-[420px] sm:min-h-[360px] rounded-2xl bg-[#0a0a0a] [transform-style:preserve-3d] border border-white/10"
+                            className="relative w-full max-w-3xl h-[72vh] sm:h-[70vh] max-h-[520px] sm:max-h-[500px] min-h-[420px] sm:min-h-[360px] rounded-2xl bg-[#0a0a0a] [transform-style:preserve-3d] border border-white/10 will-change-transform"
                         >
 
                             {projects.map((project, index) => {
                                 const isSecond = index === 1;
                                 const innerScroll = isSecond ? secondInnerScrollY : innerScrollY;
-                                const stepText = isSecond ? '02 / 02' : '01 / 02';
+                                const clipAnimation = isSecond ? clipPathSecond : clipPathFirst;
                                 const architectureLabel = isSecond ? 'Backend Architecture' : 'Live Architecture';
                                 const descText = isSecond
                                     ? 'High-availability multi-client backend platform integrated with Supabase, tailored for dynamic medical workflows.'
                                     : 'A dynamic web application featuring modular architecture, seamless state orchestration, and fluid scroll interactions.';
-                                const cardExtraClass = isSecond
-                                    ? '[transform:rotateX(180deg)]'
-                                    : '';
-                                const featureTitle = isSecond ? 'Production Ready' : 'Engineered Feature';
-                                const featureDesc = isSecond
-                                    ? 'Engineered for concurrent user access and low-latency database queries.'
-                                    : 'Scroll down smoothly to flip the card and explore the medical platform architecture.';
+                                const cardExtraClass = isSecond ? '[transform:rotateX(180deg)]' : '';
 
                                 return (
                                     <div
@@ -148,23 +131,7 @@ export default function RecentProjects() {
                                             className="absolute inset-0 z-40 pointer-events-none w-[50%] h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12 blur-md will-change-transform"
                                         />
 
-                                        {/* Header Bar */}
-                                        <div className="flex items-center justify-between px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#141414] border-b border-white/5 z-20 shrink-0">
-                                            <div className="flex items-center gap-1.5 sm:gap-2">
-                                                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-red-500/80 inline-block" />
-                                                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-yellow-500/80 inline-block" />
-                                                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-green-500/80 inline-block" />
-                                            </div>
-                                            <div className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-md bg-black/50 border border-white/10 flex items-center gap-1.5 sm:gap-2">
-                                                <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-emerald-500 animate-pulse" />
-                                                <span className="text-neutral-400 text-[10px] sm:text-xs font-mono tracking-wide truncate max-w-[120px] sm:max-w-none">
-                                                    {project.domain}
-                                                </span>
-                                            </div>
-                                            <span className="text-[10px] sm:text-[11px] font-mono text-neutral-500 font-semibold">{stepText}</span>
-                                        </div>
-
-                                        {/* Content Body */}
+                                        {/* Content Body (Text & Metrics) */}
                                         <div className="relative flex-1 w-full overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden p-4 sm:p-7">
                                             <motion.div style={{ y: innerScroll }} className="space-y-3 sm:space-y-4">
                                                 <div className="space-y-1.5 sm:space-y-2 border-b border-white/10 pb-2.5 sm:pb-3">
@@ -180,9 +147,9 @@ export default function RecentProjects() {
                                                 </div>
 
                                                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-                                                    <div className="h-20 sm:h-26 rounded-xl bg-white/[0.03] p-2.5 sm:p-3.5 border border-white/5 flex flex-col justify-between">
+                                                    <div className="h-20 sm:h-24 rounded-xl bg-white/[0.03] p-2.5 sm:p-3.5 border border-white/5 flex flex-col justify-between">
                                                         <span className="text-[9px] sm:text-[10px] text-neutral-500 font-mono uppercase tracking-wider">
-                                                            {project.metrics?.label?.includes('Score') ? 'Performance' : project.metrics?.label?.includes('DB') ? 'Database' : 'Performance'}
+                                                            Performance
                                                         </span>
                                                         <div>
                                                             <span className="text-base sm:text-xl font-black text-white block">
@@ -193,9 +160,9 @@ export default function RecentProjects() {
                                                             </span>
                                                         </div>
                                                     </div>
-                                                    <div className="h-20 sm:h-26 rounded-xl bg-white/[0.03] p-2.5 sm:p-3.5 border border-white/5 flex flex-col justify-between">
+                                                    <div className="h-20 sm:h-24 rounded-xl bg-white/[0.03] p-2.5 sm:p-3.5 border border-white/5 flex flex-col justify-between">
                                                         <span className="text-[9px] sm:text-[10px] text-neutral-500 font-mono uppercase tracking-wider">
-                                                            {project.arch?.label?.includes('Active') ? 'Security' : 'Architecture'}
+                                                            Architecture
                                                         </span>
                                                         <div>
                                                             <span className="text-xs sm:text-sm font-bold text-white block truncate">
@@ -207,39 +174,44 @@ export default function RecentProjects() {
                                                         </div>
                                                     </div>
                                                 </div>
-
-                                                <div className="p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/10 space-y-0.5 sm:space-y-1">
-                                                    <h4 className="text-white font-semibold text-xs sm:text-sm">
-                                                        {featureTitle}
-                                                    </h4>
-                                                    <p className="text-neutral-400 text-[11px] sm:text-xs leading-relaxed">
-                                                        {featureDesc}
-                                                    </p>
-                                                </div>
                                             </motion.div>
                                         </div>
 
-                                        {/* Footer Bar */}
-                                        <div className="flex justify-between items-center px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#121212] border-t border-white/5 z-20 shrink-0 gap-2">
-                                            <span className="text-white text-xs font-semibold truncate shrink-0 max-w-[120px] sm:max-w-none">{project.title}</span>
-                                            <div className="flex flex-wrap justify-end gap-1 sm:gap-1.5">
-                                                {project.tech?.map((t: string) => (
-                                                    <span
-                                                        key={t}
-                                                        className="text-[9px] sm:text-[10px] font-mono bg-white/5 border border-white/10 text-neutral-300 px-1.5 sm:px-2 py-0.5 rounded-md whitespace-nowrap"
-                                                    >
-                                                        {t}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
+                                        {/* Fast Expanding Image Overlay (-inset-[1px] covers the outer border completely) */}
+                                        {project.banner && project.banner.trim() !== '' ? (
+                                            <motion.div
+                                                style={{
+                                                    clipPath: clipAnimation,
+                                                }}
+                                                className="absolute -inset-[1px] z-30 pointer-events-none rounded-2xl overflow-hidden will-change-[clip-path]"
+                                            >
+                                                <Image
+                                                    src={project.banner}
+                                                    alt={`${project.domain || project.title} banner`}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 800px"
+                                                    className="object-cover"
+                                                    priority={index === 0}
+                                                />
+                                                {/* Text Overlay Gradient so title stays readable */}
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6">
+                                                    <h3 className="text-white font-bold text-xl sm:text-2xl drop-shadow-md">
+                                                        {project.title}
+                                                    </h3>
+                                                    <p className="text-neutral-300 text-xs sm:text-sm font-mono mt-1">
+                                                        {project.domain}
+                                                    </p>
+                                                </div>
+                                            </motion.div>
+                                        ) : null}
+
                                     </div>
                                 );
                             })}
                         </motion.div>
                     </div>
                 </Container>
-            </div >
-        </section >
+            </div>
+        </section>
     );
 }
