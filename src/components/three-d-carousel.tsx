@@ -20,7 +20,7 @@ const CARDS_DATA: CardItem[] = [
         id: 1,
         title: 'Abdelrahman M.',
         role: 'Frontend Architect',
-        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80',
+        image: 'https://i.ibb.co/RkmqQkBn/Gemini-Generated-Image-2v8pxq2v8pxq2v8p-1.png',
         isOwner: true
     },
     { id: 5, title: 'Pulse Core Engine', role: 'Rust Systems & MySQL', image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&q=80' },
